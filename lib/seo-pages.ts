@@ -1,6 +1,5 @@
 import { szczecinekSeo } from "./seo-szczecinek";
 
-// Metadata for static public pages; sitemap uses the same route registry.
 export const staticSeoPages = {
   "/": {
     "title": "Szkoła tańca i akrobatyki - Koszalin, Polanów, Biały Bór, Szczecinek",

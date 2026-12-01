@@ -25,11 +25,11 @@ export const footerDownloads = [
   },
   {
     label: "Potwierdzenie uczestnictwa w zajęciach",
-    href: "/assets/pdf/potwierdzenie-uczestnictwa-koszalin.pdf",
+    href: "/assets/pdf/potwierdzenie-uczestnictwa-w-zajeciach-hoodmood.pdf",
   },
   {
     label: "Umowa uczestnictwa",
-    href: "/assets/pdf/umowa-uczestnictwa-26-27.pdf",
+    href: "/assets/pdf/umowa-uczestnictwa-w-zajeciach-tanecznych-hoodmood.pdf",
   },
   {
     label: "Regulamin studia tańca Hoodmood",

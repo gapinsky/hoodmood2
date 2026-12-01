@@ -48,8 +48,8 @@ export default function Subsidy() {
 
           <div className="relative  aspect-4/5 h-fit rounded-lg overflow-hidden">
             <Image
-              src="/assets/images/subsidy/dofinansowanie.jfif"
-              alt="Podgląd zadania lub programu"
+              src="/assets/images/subsidy/dofinansowanie.jpg"
+              alt="Grafika informacyjna projekt dofinansowania"
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 40vw"
