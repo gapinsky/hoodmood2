@@ -4,17 +4,21 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useRef, useState } from "react";
 
 import type { InstagramMediaItem } from "./types";
+import InstagramUnavailableMedia from "./InstagramUnavailableMedia";
 
 export default function InstagramVideo({
   item,
   caption,
+  permalink,
 }: {
   item: InstagramMediaItem;
   caption: string;
+  permalink?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [hasError, setHasError] = useState(false);
 
   function togglePlayback() {
     const video = videoRef.current;
@@ -24,7 +28,10 @@ export default function InstagramVideo({
     }
 
     if (video.paused) {
-      void video.play();
+      void video.play().catch(() => {
+        // Autoplay restrictions do not mean the media itself is unavailable.
+        if (video.error) setHasError(true);
+      });
       return;
     }
 
@@ -33,6 +40,10 @@ export default function InstagramVideo({
 
   function toggleSound() {
     setIsMuted((current) => !current);
+  }
+
+  if (!item.url || hasError) {
+    return <InstagramUnavailableMedia thumbnailUrl={item.thumbnailUrl} caption={caption} permalink={permalink} />;
   }
 
   return (
@@ -45,6 +56,7 @@ export default function InstagramVideo({
         muted={isMuted}
         playsInline
         preload="metadata"
+        onError={() => setHasError(true)}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}

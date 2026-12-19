@@ -3,7 +3,7 @@ export type InstagramMediaType = "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
 export type InstagramMediaItem = {
   id: string;
   type: InstagramMediaType;
-  url: string;
+  url?: string;
   thumbnailUrl?: string;
 };
 

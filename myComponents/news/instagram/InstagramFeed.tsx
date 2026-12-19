@@ -21,6 +21,7 @@ import {
 
 import InstagramPostCard from "./InstagramPostCard";
 import InstagramMedia from "./InstagramMedia";
+import InstagramUnavailableMedia from "./InstagramUnavailableMedia";
 import type { InstagramPost, InstagramPostsPage } from "./types";
 
 const studioAvatar = "/assets/images/branding/logo.png";
@@ -67,11 +68,9 @@ function InstagramPreviewMedia({
 }) {
   const firstItem = post.media[0];
 
-  if (!firstItem) {
+  if (!firstItem?.url) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-black/5 text-sm ui-muted-copy dark:bg-white/5">
-        Brak podglądu
-      </div>
+      <InstagramUnavailableMedia thumbnailUrl={firstItem?.thumbnailUrl} caption={post.caption} />
     );
   }
 
@@ -165,6 +164,7 @@ function DesktopPostTile({ post }: { post: InstagramPost }) {
 
 function MobilePostCard({ post }: { post: InstagramPost }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const needsExternalPlayback = post.media.length === 0 || post.media.some((item) => !item.url);
 
   return (
     <article className="block w-full overflow-hidden rounded-md border border-foreground/10 bg-foreground/2.5 text-left md:hidden">
@@ -189,7 +189,15 @@ function MobilePostCard({ post }: { post: InstagramPost }) {
       </div>
 
       <div className="relative aspect-square w-full overflow-hidden border-y border-black/6 dark:border-white/8">
-        <InstagramMedia post={post} />
+        {needsExternalPlayback ? (
+          <DialogTrigger asChild>
+            <button type="button" className="ui-focus-ring relative h-full w-full" aria-label={`Otwórz post Instagram: ${post.caption}`}>
+              <InstagramPreviewMedia post={post} sizes="100vw" />
+            </button>
+          </DialogTrigger>
+        ) : (
+          <InstagramMedia post={{ ...post, permalink: undefined }} />
+        )}
         <PostTypeIndicator post={post} />
       </div>
 

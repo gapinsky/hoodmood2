@@ -53,7 +53,7 @@ npm run lint
 npm run build
 ```
 
-`typecheck` sprawdza również nieużywane importy i parametry. Build wymaga dostępu do fontów Google i konfiguracji integracji używanych przez stronę.
+`typecheck` sprawdza również nieużywane importy i parametry. Fonty Anton i Roboto Condensed są ładowane lokalnie z `public/assets/fonts` przez `next/font/local`; build nie pobiera ich z Google. Build wymaga konfiguracji integracji używanych przez stronę.
 
 Obecna instalacja `eslint-config-next` (0.2.4) nie udostępnia modułów importowanych w `eslint.config.mjs`. Do czasu aktualizacji zależności `npm run lint` zgłasza błąd konfiguracji; nie jest to wynik sprawdzenia kodu.
 
@@ -93,11 +93,12 @@ Desktopowe hero to panoramiczny `hero-desktop-wide.mp4` (1600×900, H.264, CRF 2
 bez audio, faststart), dostępne w `public/assets/optimized/hero/`.
 Reduced motion oraz Save Data pozostawiają poster bez pobierania filmu.
 
-Feed Instagram korzysta z Next Data Cache (`unstable_cache`, 600 s) przy wyłączonym
-`cacheComponents`. Wewnętrzny fetch ma `no-store`, aby uniknąć dwóch niezależnych
-okresów cache. Limit 6 s jest wspólny dla zapytania i jego wariantu fallback.
-Błędy są rzucane wewnątrz cache i obsługiwane poza nim, aby nie zastępować poprawnego
-wyniku pustą odpowiedzią błędu. Cache nie obejmuje formularzy.
+Feed Instagram pobiera każdą partię bez trwałego cache (`fetch` z `no-store`).
+To tymczasowe obejście nieodświeżanych danych na produkcji i wygasających adresów
+mediów; zwiększa liczbę zapytań do Instagram API. Limit 6 s jest wspólny dla
+zapytania i jego wariantu fallback. Błąd API wyświetla komunikat niedostępności.
+Wpisy bez adresu filmu pozostają w aktualnościach: pokazują dostępną miniaturę
+oraz link do oryginału. Dotyczy to również filmów wewnątrz karuzeli.
 
 PDF ładuje kod i techniczny DOM dopiero po kliknięciu. Skala 1,5 jest ograniczona
 do 8 megapikseli. Stan generowania blokuje kolejne kliknięcia, a `finally` usuwa DOM.

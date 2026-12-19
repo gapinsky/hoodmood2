@@ -5,14 +5,17 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 
 import InstagramVideo from "./InstagramVideo";
+import InstagramUnavailableMedia from "./InstagramUnavailableMedia";
 import type { InstagramMediaItem } from "./types";
 
 export default function InstagramCarousel({
   items,
   caption,
+  permalink,
 }: {
   items: InstagramMediaItem[];
   caption: string;
+  permalink?: string;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -72,8 +75,10 @@ export default function InstagramCarousel({
       >
         {items.map((item) => (
           <div key={item.id} className="relative h-full w-full shrink-0">
-            {item.type === "VIDEO" ? (
-              <InstagramVideo item={item} caption={caption} />
+            {!item.url ? (
+              <InstagramUnavailableMedia thumbnailUrl={item.thumbnailUrl} caption={caption} permalink={permalink} />
+            ) : item.type === "VIDEO" ? (
+              <InstagramVideo item={item} caption={caption} permalink={permalink} />
             ) : (
               <Image
                 src={item.url}

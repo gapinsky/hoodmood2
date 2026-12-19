@@ -1,5 +1,4 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
 import type {
   InstagramApiPost,
   InstagramApiResponse,
@@ -28,7 +27,7 @@ function formatPostDate(timestamp?: string) {
 function mapMediaItem(item: InstagramApiPost): InstagramMediaItem | null {
   const url = item.media_url;
 
-  if (!item.media_type || !url) {
+  if (!item.media_type || (!url && item.media_type !== "VIDEO")) {
     return null;
   }
 
@@ -133,8 +132,7 @@ async function fetchPostsPage(
           commentsCount: post.comments_count,
           permalink: post.permalink,
         };
-      })
-      .filter((post) => post.media.length > 0);
+      });
 
     return {
       status: "success",
@@ -151,11 +149,10 @@ async function fetchPostsPage(
   }
 }
 
-const cachedPostsPage = unstable_cache(fetchPostsPage, ["instagram-public-feed-v2"], { revalidate: 600 });
-
 export async function getInstagramPostsPage(after?: string): Promise<InstagramPostsPage> {
   try {
-    return await cachedPostsPage(after);
+    // Signed media URLs expire. Fetch fresh data until production cache refresh is fixed.
+    return await fetchPostsPage(after);
   } catch {
     return { status: "error", posts: [], nextCursor: null };
   }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL, defaultSocialImage } from "@/lib/seo";
-import { Anton, Roboto_Condensed } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/myComponents/themeProvider/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -12,17 +12,27 @@ import SeasonLaunchDialog from "@/myComponents/common/SeasonLaunchDialog";
 import TrialClassMessage from "@/myComponents/common/TrialClassMessage";
 import { Analytics } from "@vercel/analytics/next"
 
-const fontAnton = Anton({
+const fontAnton = localFont({
+  src: [
+    { path: "../public/assets/fonts/anton-latin-ext.woff2" },
+    { path: "../public/assets/fonts/anton-latin.woff2" },
+  ],
   variable: "--anton",
-  subsets: ["latin-ext"],
   weight: "400",
+  style: "normal",
+  display: "swap",
   fallback: ["system-ui", "Segoe UI", "Arial"],
 });
 
-const fontRoboto = Roboto_Condensed({
+const fontRoboto = localFont({
+  src: [
+    { path: "../public/assets/fonts/roboto-condensed-latin-ext.woff2" },
+    { path: "../public/assets/fonts/roboto-condensed-latin.woff2" },
+  ],
   variable: "--roboto-condensed",
-  subsets: ["latin-ext"],
-  weight: ["400", "700"],
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
   fallback: ["system-ui", "Segoe UI", "Arial"],
 });
 
